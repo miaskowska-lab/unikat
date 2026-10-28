@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Unikat
 
-## Getting Started
+Landing page for unikatedu.com. Next.js and Tailwind, hosted on Vercel.
 
-First, run the development server:
+## Run locally
 
-```bash
+```
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Use `npm ci`, not `npm install`. A plain `npm install` on a Mac rewrites
+`package-lock.json` into a form that fails on the server (see Dependencies).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The contact form sends through Resend using `RESEND_API_KEY`. Without the key
+it falls back to a mailto link, so it works locally without any setup.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy
 
-## Learn More
+Every push to `main` is built by Vercel on Linux / Node 24 and goes live on
+unikatedu.com. GitHub Actions runs lint and build on every push and pull
+request with the same Node version.
 
-To learn more about Next.js, take a look at the following resources:
+Push changes to a branch first and merge once CI is green. Vercel attaches a
+preview URL to the pull request.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Dependencies
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The lockfile must be generated on Linux / Node 24, the environment Vercel and
+CI build in. npm on macOS skips Linux-only packages, so a lockfile written or
+rewritten on a Mac fails `npm ci` on the server.
 
-## Deploy on Vercel
+To add or update a dependency:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Edit the version in `package.json` by hand.
+2. Run `npm run lockfile` (needs Docker running). It builds the lockfile in a
+   Linux / Node 24 container, runs a strict install against it, and only then
+   writes it back.
+3. Run `npm ci` locally to sync `node_modules`.
+4. Commit `package.json` and `package-lock.json` together.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Never run a bare `npm install` or `npm install <package>` in this repo.
