@@ -9,6 +9,8 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://unikatedu.com"),
+  alternates: { canonical: "/", languages: { pl: "/", en: "/en" } },
   title: "Unikat: dostań się na wymarzone studia za granicą",
   description:
     "Pomagamy uczniom z Polski dostać się na studia w USA, Kanadzie i Europie: wybór uczelni, eseje, stypendia, terminy. Umów darmową konsultację, odpowiadamy w 24 godziny.",
