@@ -25,3 +25,49 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  app:
+    name: App (apps/app)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/app
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 2s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/app/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npx next typegen && npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Database rules (constraints and RLS)
+        run: npm run test:db
+        env:
+          DATABASE_URL: postgresql://postgres:test@localhost:5432/postgres
+
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci
+          NEXT_PUBLIC_APP_URL: https://app.unikatedu.com
