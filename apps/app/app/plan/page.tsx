@@ -46,7 +46,13 @@ export default async function PlanPage() {
         <Link href="/universities" className="btn-ghost shrink-0">{t.plan.addUniversity}</Link>
       </div>
 
-      {applications.length === 0 && <p className="card text-muted">{t.plan.empty}</p>}
+      {applications.length === 0 && (
+        <div className="card space-y-3">
+          <p className="text-muted">{t.plan.empty}</p>
+          <p>{t.plan.emptyMatch}</p>
+          <Link href="/match" className="btn inline-block">{t.match.title}</Link>
+        </div>
+      )}
 
       {[...months.entries()].map(([ym, list]) => (
         <section key={ym} className="mb-8">

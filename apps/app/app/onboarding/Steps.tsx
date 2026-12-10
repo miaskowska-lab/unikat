@@ -14,6 +14,7 @@ export function Steps({ t, countries, defaults }: Props) {
   const [minor, setMinor] = useState(Boolean(defaults?.is_minor));
   const [budgetUnknown, setBudgetUnknown] = useState(defaults ? defaults.budget_per_year_eur == null : false);
   const [budget, setBudget] = useState(Number(defaults?.budget_per_year_eur ?? 20000));
+  const [other, setOther] = useState(Boolean(defaults?.other_countries));
   const last = 4;
 
   const radio = (name: string, value: string, label: string, checked?: boolean) => (
@@ -44,6 +45,12 @@ export function Steps({ t, countries, defaults }: Props) {
               {c.name}
             </label>
           ))}
+          <label className="card flex cursor-pointer items-center gap-3 has-checked:border-navy">
+            <input type="checkbox" checked={other} onChange={(e) => setOther(e.target.checked)} className="accent-navy" />
+            {t.otherCountry}
+          </label>
+          {other && <input name="other_countries" required maxLength={200} placeholder={t.otherCountryHint}
+            defaultValue={String(defaults?.other_countries ?? "")} className="input col-span-2" />}
         </div>, t.countriesHint)}
       {screen(4, t.budget,
         <div className="space-y-4">

@@ -3,7 +3,7 @@
 // the requirements database. `scope: "user"` steps are done once per student
 // (one Common App account for all US applications).
 
-export type ApplicationSystem = "common_app" | "coalition" | "ucas" | "studielink" | "uni_assist" | "optagelse" | "direct";
+export type ApplicationSystem = "common_app" | "coalition" | "ucas" | "studielink" | "uni_assist" | "optagelse" | "cao" | "direct";
 
 export type SystemStep = {
   id: string;
@@ -61,6 +61,12 @@ export const SYSTEM_STEPS: Record<ApplicationSystem, SystemStep[]> = {
       title: { pl: "Załóż konto na optagelse.dk", en: "Create your optagelse.dk account" } },
     { id: "submit", scope: "application", daysBefore: 7, link: "https://optagelse.dk/",
       title: { pl: "Wyślij aplikację na optagelse.dk", en: "Submit on optagelse.dk" } },
+  ],
+  cao: [
+    { id: "account", scope: "user", daysBefore: 45, link: "https://www.cao.ie/",
+      title: { pl: "Załóż konto w CAO", en: "Create your CAO account" } },
+    { id: "submit", scope: "user", daysBefore: 7, link: "https://www.cao.ie/",
+      title: { pl: "Wyślij aplikację przez CAO (wszystkie kierunki w jednym formularzu)", en: "Submit your CAO application (all courses in one form)" } },
   ],
   direct: [
     { id: "submit", scope: "application", daysBefore: 7, link: "",
