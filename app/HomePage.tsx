@@ -66,8 +66,8 @@ const MARTA = {
     en: "From a Gdynia high school to Apple in California.",
   },
   bio: {
-    pl: "Marta Miąskowska przeszła tę drogę sama: z polskiego liceum dostała się na wymarzone uczelnie za granicą i zdobyła stypendia warte ok. 580 000 zł. Dziś pracuje jako inżynierka w Apple i razem z siecią polskich studentów z całego świata prowadzi przez rekrutację kolejne roczniki.",
-    en: "Marta Miąskowska walked this path herself: straight from a Polish high school she got into her dream universities abroad with scholarships worth about $160,000. Today she works as an engineer at Apple and, together with a network of Polish students around the world, guides the next generations through admissions.",
+    pl: "Marta Miąskowska przeszła tę drogę sama: z polskiego liceum dostała się na wymarzone uczelnie za granicą i zdobyła stypendia warte ok. 580 000 zł. Po studiach zaczyna pracę jako inżynierka w Apple, a razem z siecią polskich studentów z całego świata prowadzi przez rekrutację kolejne roczniki.",
+    en: "Marta Miąskowska walked this path herself: straight from a Polish high school she got into her dream universities abroad with scholarships worth about $160,000. After graduating she starts as an engineer at Apple and, together with a network of Polish students around the world, guides the next generations through admissions.",
   },
   caption: {
     pl: "To uczelnie, na które sama się dostała.",
@@ -115,8 +115,8 @@ const OPINIA = {
   },
   who: { pl: "podopieczny Unikat", en: "Unikat student" },
   badge: {
-    pl: "100% skuteczności: przyjęty na wszystkie uczelnie",
-    en: "100% success: admitted to every university",
+    pl: "Przyjęty na każdą uczelnię, na którą aplikował",
+    en: "Admitted to every university he applied to",
   },
 };
 
