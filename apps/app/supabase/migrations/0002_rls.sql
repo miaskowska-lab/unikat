@@ -76,5 +76,17 @@ create policy tasks_own on public.tasks for all to authenticated
 create policy source_checks_admin on public.source_checks for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
 
+-- Explicit grants: the project does not expose new tables automatically.
+-- RLS above decides which rows; these decide which tables at all.
+grant usage on schema public to authenticated, service_role;
+grant execute on function public.is_admin(), public.has_source(text, date), public.random_token() to authenticated, service_role;
+grant select on public.universities, public.programmes, public.admission_rounds, public.requirements to authenticated;
+grant insert, update, delete on public.universities, public.programmes, public.admission_rounds, public.requirements to authenticated; -- admins only, by RLS
+grant select, insert, update, delete on public.applications, public.tasks to authenticated;
+grant select, delete on public.profiles to authenticated;
+grant select, insert, update, delete on public.source_checks to authenticated; -- admins only, by RLS
+grant select on public.cited_sources to authenticated;
+grant all on all tables in schema public to service_role;
+
 -- Nothing for anonymous visitors.
 revoke all on all tables in schema public from anon;

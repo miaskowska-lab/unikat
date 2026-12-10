@@ -34,7 +34,7 @@ export default async function UniversityPage({ params }: PageProps<"/universitie
       <p className="mt-1 text-muted">{uni.city}</p>
       {uni.cost_of_attendance != null && (
         <p className="mt-3 text-sm">
-          {locale === "pl" ? "Koszt roczny" : "Cost per year"} {uni.cost_year ? `(${uni.cost_year})` : ""}:{" "}
+          {locale === "pl" ? "Czesne rocznie" : "Tuition per year"} {uni.cost_year ? `(${uni.cost_year})` : ""}:{" "}
           <strong>{Number(uni.cost_of_attendance).toLocaleString("pl-PL")} {uni.currency}</strong>{" "}
           <SourceLink url={uni.source_url} verifiedAt={uni.verified_at} label={t.plan.source} />
         </p>
