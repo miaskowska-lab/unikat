@@ -17,6 +17,10 @@ describe("source watch facts", () => {
     expect(extractFacts(text)).toEqual(["1 dec 2026"]);
   });
 
+  it("decodes hex and named entities", () => {
+    expect(htmlToText("<p>this isn&#x27;t needed &quot;now&quot; &ndash; LSE&#39;s</p>")).toBe("this isn't needed \"now\" - LSE's");
+  });
+
   it("reports what changed", () => {
     const r = compareFacts(["1 november 2026", "$85,000"], ["$85,000", "3 november 2026"]);
     expect(r).toEqual({ added: ["3 november 2026"], removed: ["1 november 2026"], changed: true });
