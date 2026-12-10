@@ -7,6 +7,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
+import { todayIn } from "../dates";
 
 export type CatalogueUniversity = {
   id: string;
@@ -85,6 +86,7 @@ Rules:
 - "reach": admission is a long shot even for a strong applicant like this one (e.g. most top US universities for almost everyone). "match": realistic. "safety": very likely admitted. Be honest; do not flatter.
 - Respect the budget. A low budget fits EU public universities (eu_low_tuition) and US universities that are need_blind_full_need or need_aware_full_need (they can cover costs with aid, but admission is very hard). Say this plainly.
 - Respect the countries the student chose and their intended field. If the catalogue has nothing that fits a wish, say so in the summary instead of forcing a pick.
+- Deadlines before TODAY (given with the answers) have passed. Never present a passed round as an option or next step; point to the next open round of that university, and if none is left this cycle, say so.
 - Never state a cost, deadline, test score or acceptance rate as fact unless it is in the catalogue line. You may give general guidance (e.g. "US top universities expect very high grades and strong activities").
 - "why": 1-2 sentences tied to the student's answers. "watch_out": 1 sentence on the main risk or next step (e.g. an early deadline from the catalogue, a required test).
 - "to_research": up to ${MAX_TO_RESEARCH} well-known universities NOT in the catalogue that fit this student well, with a one-sentence reason. These are shown as not yet verified.
@@ -101,7 +103,7 @@ export async function matchUniversities(catalogue: CatalogueUniversity[], answer
     fallbacks: "default",
     output_config: { effort: "medium", format: betaZodOutputFormat(MatchSchema) },
     system: [{ type: "text", text: `${SYSTEM}\n\nCATALOGUE:\n${catalogueText(catalogue)}`, cache_control: { type: "ephemeral" } }],
-    messages: [{ role: "user", content: `Student answers (JSON):\n${JSON.stringify(answers)}` }],
+    messages: [{ role: "user", content: `TODAY: ${todayIn()}\n\nStudent answers (JSON):\n${JSON.stringify(answers)}` }],
   });
   if (response.stop_reason === "refusal" || !response.parsed_output) throw new Error(`match failed: ${response.stop_reason}`);
   return cleanResult(response.parsed_output, new Set(catalogue.map((u) => u.id)));
