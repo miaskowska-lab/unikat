@@ -16,6 +16,7 @@ export function Shell({ t, children, isAdmin = false }: { t: Messages; children:
         <Link href="/plan"><Wordmark /></Link>
         <nav className="flex gap-4 text-sm text-muted">
           <Link href="/plan" className="hover:text-navy">{t.nav.plan}</Link>
+          <Link href="/match" className="hover:text-navy">{t.nav.match}</Link>
           <Link href="/universities" className="hover:text-navy">{t.nav.universities}</Link>
           {isAdmin && <Link href="/admin/review" className="hover:text-navy">Review</Link>}
           <Link href="/settings" className="hover:text-navy">{t.nav.settings}</Link>

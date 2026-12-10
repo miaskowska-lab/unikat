@@ -8,6 +8,10 @@ export type Profile = {
   year_of_school: number | null;
   curriculum: string | null;
   target_countries: string[];
+  other_countries: string | null;
+  intended_major: string | null;
+  predicted_grades: { text?: string } | null;
+  tests: { text?: string }[];
   budget_per_year_eur: number | null;
   is_minor: boolean;
   parent_email: string | null;
